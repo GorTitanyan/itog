@@ -29,6 +29,12 @@ const PROVIDERS: Record<string, Provider> = {
 		model: 'claude-sonnet-5-6',
 		body: (schema) => ({ max_tokens: 16_000, ...jsonSchema(schema) })
 	},
+	// OpenAI's open model on Groq's servers, has a free plan.
+	groq: {
+		url: 'https://api.groq.com/openai/v1/chat/completions',
+		model: 'openai/gpt-oss-120b',
+		body: jsonSchema
+	},
 	// Free model for development only.
 	openrouter: {
 		url: 'https://openrouter.ai/api/v1/chat/completions',
